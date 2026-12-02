@@ -26,6 +26,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from PIL import Image, ImageOps
+from fastapi.staticfiles import StaticFiles
 
 from src.model.detect import Detector
 from src.score.evaluate import evaluate
@@ -55,7 +56,9 @@ app = FastAPI(title="Meccha Finder API", version=SCHEMA_VERSION, lifespan=lifesp
 
 _origins = [o.strip() for o in os.getenv("MECCHA_CORS_ORIGINS", "*").split(",") if o.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["GET", "POST"], allow_headers=["*"])
-
+_samples = ROOT / "frontend" / "samples"
+if _samples.is_dir():
+    app.mount("/samples", StaticFiles(directory=_samples), name="samples")
 
 def _error(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse(status_code=status, content=error_response(code, message))
