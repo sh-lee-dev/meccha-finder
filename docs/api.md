@@ -31,7 +31,7 @@ python -m uvicorn src.api.main:app --reload --port 8000
 |---|---|---|
 | `MECCHA_WEIGHTS` | 레포 루트의 `best.pt`, 없으면 `yolo26n.pt` | 다른 가중치를 쓰고 싶을 때만 지정 (예: `best_v2.pt` 비교) |
 | `MECCHA_CONF` | `0.25` | 이 신뢰도 이상이면 "찾았다" |
-| `MECCHA_IMGSZ` | `640` | 추론 해상도. 캐릭터가 작으면 `1280` |
+| `MECCHA_IMGSZ` | 가중치의 학습 해상도 (없으면 `640`) | 추론 해상도. 보통 비워 두면 돼요 |
 | `MECCHA_ANY_CLASS` | 꺼짐 | `1`이면 모든 클래스를 캐릭터로 취급 (기본 모델로 흐름만 테스트할 때) |
 | `MECCHA_CORS_ORIGINS` | `*` | 허용할 프론트 주소. 배포 때는 GitHub Pages 주소로 좁히기 |
 

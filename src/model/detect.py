@@ -6,7 +6,7 @@ meccha finder - YOLO 탐지 모듈
 설정 (환경변수, 없으면 기본값):
     MECCHA_WEIGHTS     가중치 파일 경로        기본: 레포 루트의 best.pt, 없으면 yolo26n.pt (일반 사물용)
     MECCHA_CONF        찾았다/못 찾았다 기준값  기본: 0.25
-    MECCHA_IMGSZ       추론 해상도             기본: 640
+    MECCHA_IMGSZ       추론 해상도             기본: 가중치에 저장된 학습 해상도 (없으면 640)
     MECCHA_ANY_CLASS   1 이면 모든 클래스를 캐릭터로 취급 (기본 모델로 흐름만 테스트할 때)
 
 어떤 클래스를 캐릭터로 볼지:
@@ -55,7 +55,9 @@ class Detector:
     ):
         self.weights = weights or default_weights()
         self.conf = float(conf if conf is not None else os.getenv("MECCHA_CONF", DEFAULT_CONF_THRESHOLD))
-        self.imgsz = int(imgsz if imgsz is not None else os.getenv("MECCHA_IMGSZ", 640))
+        env_imgsz = os.getenv("MECCHA_IMGSZ", "").strip()
+        # None 이면 모델을 읽을 때 학습 해상도로 정함 (960으로 학습한 모델은 960으로 추론해야 성능이 나옴)
+        self.imgsz: Optional[int] = int(imgsz) if imgsz is not None else (int(env_imgsz) if env_imgsz else None)
         self.any_class = any_class if any_class is not None else _env_bool("MECCHA_ANY_CLASS")
         self._model = None
         self._target_ids: Optional[set[int]] = None  # None = 모든 클래스
@@ -73,6 +75,8 @@ class Detector:
         except Exception as e:  # 가중치 파일 없음, 다운로드 실패 등
             self.load_error = f"{type(e).__name__}: {e}"
             raise
+        if self.imgsz is None:
+            self.imgsz = int(self._model.overrides.get("imgsz") or 640)
         names: dict[int, str] = self._model.names
         if len(names) == 1:
             self._target_ids = {next(iter(names))}
