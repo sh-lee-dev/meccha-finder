@@ -6,7 +6,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 데모 | [meccha-finder-258307675197.asia-northeast1.run.app](https://meccha-finder-258307675197.asia-northeast1.run.app) (첫 접속은 서버가 깨어나느라 10~30초 걸려요) |
+| 데모 | [meccha-finder-258307675197.asia-northeast1.run.app](https://meccha-finder-258307675197.asia-northeast1.run.app) (발표 기간에만 운영해요. 접속이 안 되면 위 시연 GIF와 6장 빠른 시작을 봐 주세요) |
 | 기간 | 2026-11-11 ~ 2026-12-06 (4주), 3인 팀 프로젝트 |
 | 핵심 기술 | Ultralytics YOLO, FastAPI, OpenCV, HTML·JavaScript, Docker, Google Cloud Run |
 | 한 줄 요약 | 직접 모은 게임 캡처로 탐지 모델을 학습하고, 탐지 결과를 은폐 점수로 바꾸는 API와 화면을 만들었어요 |
@@ -100,7 +100,7 @@ python -m uvicorn src.api.main:app --port 8000
 - API 문서(직접 사진 올려 보기): http://127.0.0.1:8000/docs
 - 서버·모델 상태: http://127.0.0.1:8000/api/status
 
-`best.pt`는 용량 때문에 Git에 올리지 않고 팀 Google Drive로 공유해요. 없으면 기본 모델(`yolo26n.pt`)을 내려받는데, 이 모델은 캐릭터를 찾지 못해요.
+`best.pt`는 Git에 올리지 않고 [Releases](https://github.com/sh-lee-dev/meccha-finder/releases)에 첨부해 두었어요. 없으면 기본 모델(`yolo26n.pt`)을 내려받는데, 이 모델은 캐릭터를 찾지 못해요.
 
 **테스트**
 ```bash
