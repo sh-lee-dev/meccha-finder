@@ -6,8 +6,9 @@
 
 | 항목 | 내용 |
 |---|---|
+| 데모 | [meccha-finder-258307675197.asia-northeast1.run.app](https://meccha-finder-258307675197.asia-northeast1.run.app) (첫 접속은 서버가 깨어나느라 10~30초 걸려요) |
 | 기간 | 2026-11-11 ~ 2026-12-06 (4주), 3인 팀 프로젝트 |
-| 핵심 기술 | Ultralytics YOLO, FastAPI, OpenCV, HTML·JavaScript |
+| 핵심 기술 | Ultralytics YOLO, FastAPI, OpenCV, HTML·JavaScript, Docker, Google Cloud Run |
 | 한 줄 요약 | 직접 모은 게임 캡처로 탐지 모델을 학습하고, 탐지 결과를 은폐 점수로 바꾸는 API와 화면을 만들었어요 |
 
 ---
@@ -152,7 +153,7 @@ meccha-finder/
 - 한 화면에 캐릭터가 여럿이어도 신뢰도가 가장 높은 1명만 평가해요.
 - AI가 못 찾았을 때 "정말 잘 숨은 것"과 "캐릭터가 없는 사진"을 구분할 수 없어요.
 - 점수 계산 기준값은 임시값이고, 가중치 없이 평균을 써요.
-- 지금은 로컬에서만 실행돼요.
+- 배포 서버는 CPU 1개, 서버 1대로 제한해 두어서 여러 명이 동시에 쓰면 느려질 수 있어요.
 
 **향후 확장**
 | 확장 | 내용 |
@@ -161,7 +162,6 @@ meccha-finder/
 | 윤곽선 표시 | 세그멘테이션으로 전환해 실제 윤곽 기준으로 색·질감 계산 |
 | 정답 위치 입력 | 사용자가 숨긴 위치를 표시하면, 못 찾았을 때도 "진짜 숨은 것"을 확인하고 점수 계산 가능 |
 | 다중 캐릭터 | 한 화면의 여러 캐릭터를 각각 평가 (응답 형식은 이미 배열로 대비) |
-| 배포 | Docker + Google Cloud Run으로 외부 접속 |
 
 ## 11. 문서
 
@@ -172,4 +172,5 @@ meccha-finder/
 | [데이터 스키마](docs/score-schema.md) | 모듈 간 JSON 형식, 능력치 의도와 계산 |
 | [API 서버 실행 가이드](docs/api.md) | 실행, 설정, 테스트 |
 | [일괄 평가 가이드](docs/evaluate.md) | 모델 성능·점수 분포 평가 |
+| [배포 가이드](docs/deploy.md) | Docker 이미지와 Cloud Run 배포 |
 | [팀 지침서](docs/team-guide.md) | 역할, Git 규칙, Drive 사용법 |
