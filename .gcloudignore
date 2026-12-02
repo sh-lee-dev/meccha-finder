@@ -1,0 +1,13 @@
+# gcloud run deploy --source 로 올릴 파일 목록에서 뺄 것
+# (이 파일이 없으면 .gitignore를 따라서 best.pt가 빠져요)
+.git
+.gitignore
+.venv/
+__pycache__/
+.pytest_cache/
+eval_results/
+camo-score/
+docs/
+tests/
+scripts/
+yolo26n.pt
