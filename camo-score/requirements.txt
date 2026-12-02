@@ -1,0 +1,24 @@
+
+# MECCHA FINDER - YOLO Dependencies
+# Python 3.11
+
+# Deep Learning
+ultralytics==8.4.225
+torch
+torchvision
+
+# Image Processing
+opencv-python
+numpy
+Pillow
+
+# Data Analysis & Visualization
+pandas
+matplotlib
+
+# Configuration
+PyYAML
+
+# Jupyter Notebook
+jupyter
+ipykernel
