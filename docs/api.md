@@ -80,6 +80,6 @@ python -m pytest -q
 
 ## 6. 점수 계산 v0의 한계
 
-- 계산 상수(`EXPOSURE_REF`, `CLUTTER_REF`, `RING_RATIO`)는 임시값이에요. 실제 캡처 사진으로 맞춰야 해요 (`src/score/evaluate.py` 위쪽).
-- 총점은 다섯 항목의 단순 평균이에요. 가중치는 3주차에 정해요.
+- 계산 상수(`EXPOSURE_REF`, `CLUTTER_REF`, `RING_RATIO`)는 v0 값 그대로 써요. 이번 범위에서는 튜닝하지 않기로 했어요 ([결정 기록](decisions.md) 12/2). 값은 `src/score/evaluate.py` 위쪽에 있어요.
+- 총점은 다섯 항목의 단순 평균이에요 (가중치 없음).
 - 색·질감은 사각형 박스 안 전체를 보기 때문에, 박스 안의 배경도 함께 섞여 계산돼요.
