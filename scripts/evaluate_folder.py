@@ -287,7 +287,7 @@ def main() -> None:
     ap.add_argument("--weights", nargs="+", help="가중치 파일 (여러 개면 비교). 기본: 레포의 best.pt")
     ap.add_argument("--ranking", type=Path, help="사람 순위 CSV (file,rank), 선택")
     ap.add_argument("--conf", type=float, default=0.25, help="찾음 기준 신뢰도 (서버와 같게, 기본 0.25)")
-    ap.add_argument("--imgsz", type=int, default=640)
+    ap.add_argument("--imgsz", type=int, default=None)  # 없으면 가중치의 학습 해상도
     ap.add_argument("--out", type=Path, default=Path("eval_results"))
     args = ap.parse_args()
 
